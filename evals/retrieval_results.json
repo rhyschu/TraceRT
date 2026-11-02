@@ -1,0 +1,340 @@
+{
+  "timestamp_utc": "2026-11-02T01:11:24.480593+00:00",
+  "scope": "Manually authored development set; source retrieval only, no model calls or answer-quality measurement. Not an independent test set or user study.",
+  "environment": {
+    "python": "3.13.14",
+    "os": "Windows-11-10.0.26300-SP0"
+  },
+  "fixture_sha256": "f83027f1fe420578e5f3999c74f0d1d66474ce2a667de9e73520450b3aae754b",
+  "store_sha256": "2608d9509bea86309ea90c323acc03c544677f3d52b8150a45b7b7f8b8a35ae6",
+  "corpus_sha256": "67ca8379f5f6c0df232c880f4eedbaec0b535a3d172d4433bfca95a4224759bd",
+  "documents": 10,
+  "queries": 30,
+  "hit_at_1": 0.9666666666666667,
+  "hit_at_3": 1.0,
+  "mrr_at_3": 0.9833333333333333,
+  "results": [
+    {
+      "source": "redis-connectivity",
+      "question": "How should I investigate Redis connection timeout?",
+      "retrieved_sources": [
+        "redis-connectivity",
+        "mysql",
+        "jwt"
+      ],
+      "rank": 1,
+      "retrieval_ms": 9.119
+    },
+    {
+      "source": "redis-connectivity",
+      "question": "What do NOAUTH and WRONGPASS tell me?",
+      "retrieved_sources": [
+        "redis-connectivity"
+      ],
+      "rank": 1,
+      "retrieval_ms": 8.988
+    },
+    {
+      "source": "redis-connectivity",
+      "question": "Should I increase the Redis timeout before checking TLS and firewall rules?",
+      "retrieved_sources": [
+        "redis-connectivity",
+        "mysql",
+        "jwt"
+      ],
+      "rank": 1,
+      "retrieval_ms": 8.703
+    },
+    {
+      "source": "document-lifecycle",
+      "question": "Can Knowledge import a scanned PDF?",
+      "retrieved_sources": [
+        "document-lifecycle"
+      ],
+      "rank": 1,
+      "retrieval_ms": 8.078
+    },
+    {
+      "source": "document-lifecycle",
+      "question": "What happens to old run evidence when I delete a document?",
+      "retrieved_sources": [
+        "document-lifecycle",
+        "mysql",
+        "fastapi"
+      ],
+      "rank": 1,
+      "retrieval_ms": 7.589
+    },
+    {
+      "source": "document-lifecycle",
+      "question": "How can I restrict Ask to a particular document version?",
+      "retrieved_sources": [
+        "document-lifecycle",
+        "vite",
+        "fastapi"
+      ],
+      "rank": 1,
+      "retrieval_ms": 8.653
+    },
+    {
+      "source": "ticket-workflow",
+      "question": "Does the assistant open a support ticket automatically?",
+      "retrieved_sources": [
+        "ticket-workflow",
+        "mysql",
+        "redis-connectivity"
+      ],
+      "rank": 1,
+      "retrieval_ms": 9.723
+    },
+    {
+      "source": "ticket-workflow",
+      "question": "What is the difference between open, in progress and resolved?",
+      "retrieved_sources": [
+        "ticket-workflow",
+        "mysql"
+      ],
+      "rank": 1,
+      "retrieval_ms": 11.111
+    },
+    {
+      "source": "ticket-workflow",
+      "question": "Which error details belong in an escalation summary?",
+      "retrieved_sources": [
+        "ticket-workflow",
+        "redis-connectivity",
+        "mysql"
+      ],
+      "rank": 1,
+      "retrieval_ms": 7.284
+    },
+    {
+      "source": "mysql",
+      "question": "Hikari pending requests keep growing. What should I inspect?",
+      "retrieved_sources": [
+        "mysql",
+        "redis-connectivity",
+        "jwt"
+      ],
+      "rank": 1,
+      "retrieval_ms": 7.058
+    },
+    {
+      "source": "mysql",
+      "question": "Can an uncommitted transaction exhaust database connections?",
+      "retrieved_sources": [
+        "mysql",
+        "document-lifecycle"
+      ],
+      "rank": 1,
+      "retrieval_ms": 8.076
+    },
+    {
+      "source": "mysql",
+      "question": "Why does the database return access denied for a user host?",
+      "retrieved_sources": [
+        "mysql",
+        "fastapi",
+        "docker"
+      ],
+      "rank": 1,
+      "retrieval_ms": 10.304
+    },
+    {
+      "source": "minio",
+      "question": "Why does audio seeking need a 206 Partial Content response?",
+      "retrieved_sources": [
+        "minio",
+        "fastapi"
+      ],
+      "rank": 1,
+      "retrieval_ms": 7.964
+    },
+    {
+      "source": "minio",
+      "question": "S3 returned NoSuchKey. Should I compare the uploaded object path?",
+      "retrieved_sources": [
+        "minio",
+        "redis-connectivity",
+        "mysql"
+      ],
+      "rank": 1,
+      "retrieval_ms": 8.093
+    },
+    {
+      "source": "minio",
+      "question": "Is it safe to delete my local audio files after an upload network error?",
+      "retrieved_sources": [
+        "minio",
+        "vite",
+        "redis-connectivity"
+      ],
+      "rank": 1,
+      "retrieval_ms": 6.448
+    },
+    {
+      "source": "jwt",
+      "question": "Can a correctly signed token still be rejected after logout?",
+      "retrieved_sources": [
+        "jwt",
+        "fastapi",
+        "vite"
+      ],
+      "rank": 1,
+      "retrieval_ms": 8.02
+    },
+    {
+      "source": "jwt",
+      "question": "When should an API return 403 instead of 401?",
+      "retrieved_sources": [
+        "mysql",
+        "jwt",
+        "fastapi"
+      ],
+      "rank": 2,
+      "retrieval_ms": 7.696
+    },
+    {
+      "source": "jwt",
+      "question": "How do I prevent listener credentials from modifying the administrator catalog?",
+      "retrieved_sources": [
+        "jwt",
+        "redis-connectivity",
+        "fastapi"
+      ],
+      "rank": 1,
+      "retrieval_ms": 6.676
+    },
+    {
+      "source": "smtp",
+      "question": "Who receives mail sent by the application's registration email account?",
+      "retrieved_sources": [
+        "smtp",
+        "docker",
+        "vite"
+      ],
+      "rank": 1,
+      "retrieval_ms": 7.994
+    },
+    {
+      "source": "smtp",
+      "question": "Which hostname and STARTTLS port should Gmail delivery use?",
+      "retrieved_sources": [
+        "smtp",
+        "redis-connectivity",
+        "mysql"
+      ],
+      "rank": 1,
+      "retrieval_ms": 6.687
+    },
+    {
+      "source": "smtp",
+      "question": "Email connected successfully but the recipient cannot find it. Where should I check?",
+      "retrieved_sources": [
+        "smtp",
+        "vite",
+        "redis-connectivity"
+      ],
+      "rank": 1,
+      "retrieval_ms": 6.483
+    },
+    {
+      "source": "docker",
+      "question": "How can a container reach a Windows host service?",
+      "retrieved_sources": [
+        "docker",
+        "redis-connectivity",
+        "mysql"
+      ],
+      "rank": 1,
+      "retrieval_ms": 6.825
+    },
+    {
+      "source": "docker",
+      "question": "Can Compose services use each other's names instead of localhost?",
+      "retrieved_sources": [
+        "docker",
+        "fastapi",
+        "mysql"
+      ],
+      "rank": 1,
+      "retrieval_ms": 7.977
+    },
+    {
+      "source": "docker",
+      "question": "Why can a healthy container still be unreachable from the host port?",
+      "retrieved_sources": [
+        "docker",
+        "redis-connectivity",
+        "jwt"
+      ],
+      "rank": 1,
+      "retrieval_ms": 6.523
+    },
+    {
+      "source": "vite",
+      "question": "pnpm dev cannot find node_modules/vite/bin/vite.js after moving the folder. What should I do?",
+      "retrieved_sources": [
+        "vite",
+        "smtp",
+        "mysql"
+      ],
+      "rank": 1,
+      "retrieval_ms": 7.333
+    },
+    {
+      "source": "vite",
+      "question": "Should I install Vite globally to repair a missing frontend dependency?",
+      "retrieved_sources": [
+        "vite",
+        "mysql",
+        "minio"
+      ],
+      "rank": 1,
+      "retrieval_ms": 6.662
+    },
+    {
+      "source": "vite",
+      "question": "What if the development server port is occupied by another project?",
+      "retrieved_sources": [
+        "vite",
+        "redis-connectivity",
+        "docker"
+      ],
+      "rank": 1,
+      "retrieval_ms": 6.829
+    },
+    {
+      "source": "fastapi",
+      "question": "What does FastAPI's 422 response with detail.loc mean?",
+      "retrieved_sources": [
+        "fastapi",
+        "minio"
+      ],
+      "rank": 1,
+      "retrieval_ms": 7.582
+    },
+    {
+      "source": "fastapi",
+      "question": "Can required JSON title and content fields be empty?",
+      "retrieved_sources": [
+        "fastapi",
+        "jwt",
+        "minio"
+      ],
+      "rank": 1,
+      "retrieval_ms": 9.037
+    },
+    {
+      "source": "fastapi",
+      "question": "How does a request schema validation error differ from a server exception?",
+      "retrieved_sources": [
+        "fastapi",
+        "mysql",
+        "redis-connectivity"
+      ],
+      "rank": 1,
+      "retrieval_ms": 7.925
+    }
+  ]
+}
