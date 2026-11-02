@@ -32,3 +32,15 @@ def test_openai_adapter_schema_without_paid_request(tmp_path,monkeypatch):
     agent=SupportAgent(Store(tmp_path/'mock.db'))
     answer=agent.generate({'question':'Example question','evidence':[{'citation':'S1','title':'Example','version':'1.0','content':'Supported fact.'}]},'openai-test')
     assert answer.startswith('## Answer')
+
+
+def test_openai_is_default_without_reusing_legacy_key(monkeypatch):
+    monkeypatch.delenv('MODEL_PROVIDER', raising=False)
+    monkeypatch.delenv('TRACERT_MODEL_PROVIDER', raising=False)
+    monkeypatch.delenv('OPENAI_API_KEY', raising=False)
+    monkeypatch.delenv('TRACERT_OPENAI_API_KEY', raising=False)
+    monkeypatch.setenv('TRACERT_MODEL_API_KEY', 'legacy-deepseek-test')
+    config = model_config()
+    assert config.provider == 'openai'
+    assert config.key == ''
+    assert config.base == 'https://api.openai.com/v1'

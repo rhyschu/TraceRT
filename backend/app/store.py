@@ -61,10 +61,15 @@ class Store:
             columns = {r['name'] for r in db.execute('PRAGMA table_info(documents)')}
             if 'base_id' not in columns:
                 db.execute("ALTER TABLE documents ADD COLUMN base_id TEXT NOT NULL DEFAULT ''")
-            for row in db.execute('SELECT DISTINCT workspace FROM documents').fetchall():
+            db.execute('''UPDATE knowledge_bases AS original SET name='default'
+                WHERE name='General' AND NOT EXISTS (
+                    SELECT 1 FROM knowledge_bases AS other
+                    WHERE other.workspace=original.workspace AND other.name='default'
+                )''')
+            for row in db.execute("SELECT DISTINCT workspace FROM documents WHERE base_id=''").fetchall():
                 base_id = uuid4().hex
-                db.execute('INSERT OR IGNORE INTO knowledge_bases VALUES (?,?,?)', (base_id,row['workspace'],'General'))
-                base_id = db.execute('SELECT id FROM knowledge_bases WHERE workspace=? AND name=?',(row['workspace'],'General')).fetchone()['id']
+                db.execute('INSERT OR IGNORE INTO knowledge_bases VALUES (?,?,?)', (base_id,row['workspace'],'default'))
+                base_id = db.execute('SELECT id FROM knowledge_bases WHERE workspace=? AND name=?',(row['workspace'],'default')).fetchone()['id']
                 db.execute("UPDATE documents SET base_id=? WHERE workspace=? AND base_id=''",(base_id,row['workspace']))
             db.execute('CREATE INDEX IF NOT EXISTS document_base ON documents(workspace,base_id,version)')
 
@@ -87,7 +92,7 @@ class Store:
 
     def resolve_scope(self, workspace: str, base_id: str, version: str = 'latest'):
         if not base_id:
-            base_id = self.create_base(workspace,'General')['id']
+            base_id = self.create_base(workspace,'default')['id']
         base = next((b for b in self.bases(workspace) if b['id']==base_id),None)
         if not base:
             raise ValueError('Knowledge base not found in this workspace.')

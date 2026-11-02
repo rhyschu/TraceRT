@@ -42,6 +42,18 @@ def test_existing_database_migration_keeps_documents_and_index(tmp_path):
         db.execute("INSERT INTO documents VALUES ('old','roundtable','Old document','Preserved content','0.65','','2026-10-01')")
     s=Store(path);s.initialize();s.initialize()
     docs=s.documents('roundtable')
-    assert len(docs)==1 and docs[0]['base_name']=='General'
+    assert len(docs)==1 and docs[0]['base_name']=='default'
     assert s.document('roundtable','old')['content']=='Preserved content'
     assert s.bases('roundtable')[0]['versions']==['0.65']
+
+
+def test_general_rename_preserves_ids_documents_and_search(tmp_path):
+    store = Store(tmp_path / 'rename.db')
+    store.initialize()
+    base = store.create_base('roundtable', 'General')
+    document = store.add_document('roundtable', 'Redis settings', 'Redis timeout instructions', '0.65', '', base['id'])
+    store.initialize()
+    store.initialize()
+    assert store.bases('roundtable') == [dict(id=base['id'], name='default', versions=['0.65'], latest_version='0.65')]
+    assert store.document('roundtable', document['id'])['base_id'] == base['id']
+    assert store.retrieve('roundtable', 'Redis timeout')[0]['document_id'] == document['id']

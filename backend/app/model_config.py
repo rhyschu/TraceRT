@@ -16,7 +16,7 @@ class ModelConfig:
 
 
 def model_config():
-    provider=(os.getenv('MODEL_PROVIDER') or os.getenv('TRACERT_MODEL_PROVIDER','deepseek')).strip().lower()
+    provider=(os.getenv('MODEL_PROVIDER') or os.getenv('TRACERT_MODEL_PROVIDER','openai')).strip().lower()
     if provider=='openai':
         return ModelConfig(provider,os.getenv('OPENAI_API_KEY') or os.getenv('TRACERT_OPENAI_API_KEY',''),
             (os.getenv('OPENAI_BASE_URL') or os.getenv('TRACERT_OPENAI_BASE_URL','https://api.openai.com/v1')).rstrip('/'),

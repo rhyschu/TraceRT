@@ -65,7 +65,7 @@ def create_app(db_path: Path | None = None, seed: bool = True):
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         store.initialize()
-        store.create_base('roundtable','General')
+        store.create_base('roundtable','default')
         if seed and not store.documents('roundtable'):
             for path in sorted((ROOT / 'samples').glob('*.md')):
                 store.add_document('roundtable', path.stem.replace('-', ' ').title(), path.read_text(encoding='utf-8'), '1.0', '')

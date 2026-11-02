@@ -5,7 +5,7 @@ from app.main import create_app
 
 
 def document(client, content='Redis connection timeout requires checking the network and TLS configuration.', version='1.0', workspace='roundtable'):
-    base = client.post('/api/bases', headers={'X-Workspace-ID':workspace},json={'name':'General'}).json()['id']
+    base = client.post('/api/bases', headers={'X-Workspace-ID':workspace},json={'name':'default'}).json()['id']
     response = client.post('/api/documents', headers={'X-Workspace-ID': workspace}, json={
         'title': 'Redis runbook', 'content': content, 'version': version, 'base_id':base})
     assert response.status_code == 201
@@ -81,6 +81,7 @@ def test_model_failure_falls_back_to_evidence(tmp_path, monkeypatch):
     def fail(*args):
         raise ValueError('Invalid citation identifiers.')
 
+    monkeypatch.setenv('MODEL_PROVIDER', 'deepseek')
     monkeypatch.setenv('TRACERT_MODEL_API_KEY', 'test-key')
     monkeypatch.setattr(SupportAgent, 'generate', fail)
     with TestClient(create_app(tmp_path / 'test.db', seed=False)) as client:
