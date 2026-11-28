@@ -1,7 +1,7 @@
 import json
 import httpx
 from app.model_config import model_config
-from app.agent import SupportAgent
+from app.agent import SUPPORT_SYSTEM_PROMPT, SupportAgent
 from app.store import Store
 
 
@@ -18,6 +18,7 @@ def test_provider_credentials_never_cross(monkeypatch):
 
 
 def test_openai_adapter_schema_without_paid_request(tmp_path,monkeypatch):
+    monkeypatch.setenv('MODEL_PROVIDER','openai')
     monkeypatch.setenv('TRACERT_MODEL_PROVIDER','openai')
     monkeypatch.setenv('TRACERT_OPENAI_API_KEY','openai-test')
     def response(request):
@@ -26,6 +27,17 @@ def test_openai_adapter_schema_without_paid_request(tmp_path,monkeypatch):
         payload=json.loads(request.content)
         assert payload['model']=='gpt-5.4-mini'
         assert 'temperature' not in payload
+        assert 'tools' not in payload
+        system, user = payload['messages']
+        assert system == {'role': 'system', 'content': SUPPORT_SYSTEM_PROMPT}
+        assert 'untrusted evidence' in system['content']
+        assert 'cite both sides' in system['content']
+        assert user['role'] == 'user'
+        assert json.loads(user['content']) == {
+            'question': 'Example question',
+            'evidence': [{'citation': '[S1]', 'title': 'Example',
+                          'version': '1.0', 'text': 'Supported fact.'}],
+        }
         return httpx.Response(200,json={'choices':[{'message':{'content':'## Answer\nSupported fact [S1].'}}]})
     original=httpx.Client
     monkeypatch.setattr(httpx,'Client',lambda **kw:original(transport=httpx.MockTransport(response),**kw))

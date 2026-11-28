@@ -1,7 +1,45 @@
 import sqlite3
 from fastapi.testclient import TestClient
 from app.main import create_app
-from app.store import Store
+from app.store import Store, chunk_document
+
+
+def test_forced_cuts_overlap_and_packed_chunks_stay_within_limit():
+    paragraph = 'a' * 1440 + 'b' * 160 + 'c' * 1280 + 'd' * 160 + 'e' * 560
+    chunks = chunk_document(paragraph)
+    assert chunks == [paragraph[:1600], paragraph[1440:3040], paragraph[2880:]]
+    assert chunks[0][-160:] == chunks[1][:160]
+    assert chunks[1][-160:] == chunks[2][:160]
+    assert chunk_document('x' * 1600) == ['x' * 1600]
+    assert chunk_document('x' * 800 + '\n\n' + 'y' * 800) == ['x' * 800, 'y' * 800]
+    assert chunk_document('x' * 799 + '\n\n' + 'y' * 799) == ['x' * 799 + '\n\n' + 'y' * 799]
+
+
+def test_long_legacy_document_is_reindexed_without_changing_run_history(tmp_path):
+    store = Store(tmp_path / 'legacy-chunks.db')
+    store.initialize()
+    title = 'Boundary note'
+    paragraph = 'a' * 1590 + ' boundarytoken ' + 'b' * 200
+    doc = store.add_document('roundtable', title, paragraph, '1.0', '')
+    run = store.start_run('roundtable', 'Boundary check')
+    snapshot = {'evidence': [{'chunk_id': 'legacy-first', 'content': paragraph[:1600]}]}
+    store.finish_run('roundtable', run, snapshot)
+    with store.db() as db:
+        db.execute('DELETE FROM chunk_search')
+        db.execute('DELETE FROM chunks')
+        for i, chunk_id in enumerate(('legacy-first', 'legacy-second')):
+            old_text = paragraph[i * 1600:(i + 1) * 1600]
+            db.execute('INSERT INTO chunks VALUES (?,?,?,?,?)', (chunk_id, doc['id'], 'roundtable', i, old_text))
+            db.execute('INSERT INTO chunk_search VALUES (?,?)', (chunk_id, title + '\n' + old_text))
+        db.execute('PRAGMA user_version = 0')
+    assert store.retrieve('roundtable', 'boundarytoken') == []
+    store.initialize()
+    first = store.retrieve('roundtable', 'boundarytoken')
+    assert len(first) == 1 and first[0]['document_id'] == doc['id']
+    assert first[0]['position'] == 1
+    store.initialize()
+    assert store.retrieve('roundtable', 'boundarytoken') == first
+    assert store.runs('roundtable')[0]['result'] == snapshot
 
 
 def test_base_isolation_latest_all_and_optional_upload_version(tmp_path, monkeypatch):

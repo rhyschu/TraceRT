@@ -8,6 +8,31 @@ from datetime import datetime, timezone
 from pathlib import Path
 from uuid import uuid4
 
+CHUNK_SIZE = 1600
+CHUNK_OVERLAP = 160
+PARAGRAPH_BREAK = re.compile(r'\n\s*\n')
+
+
+def chunk_document(content: str) -> list[str]:
+    chunks, current = [], ''
+    for paragraph in PARAGRAPH_BREAK.split(content.strip()):
+        start = 0
+        while start < len(paragraph):
+            end = start + CHUNK_SIZE
+            piece = paragraph[start:end]
+            joined = f'{current}\n\n{piece}' if current else piece
+            if len(joined) <= CHUNK_SIZE:
+                current = joined
+            else:
+                chunks.append(current)
+                current = piece
+            if end >= len(paragraph):
+                break
+            start = end - CHUNK_OVERLAP
+    if current:
+        chunks.append(current)
+    return chunks
+
 
 def now() -> str:
     return datetime.now(timezone.utc).isoformat()
@@ -58,6 +83,7 @@ class Store:
                     UNIQUE(workspace,name)
                 );
             ''')
+            db.execute('BEGIN IMMEDIATE')
             columns = {r['name'] for r in db.execute('PRAGMA table_info(documents)')}
             if 'base_id' not in columns:
                 db.execute("ALTER TABLE documents ADD COLUMN base_id TEXT NOT NULL DEFAULT ''")
@@ -72,6 +98,19 @@ class Store:
                 base_id = db.execute('SELECT id FROM knowledge_bases WHERE workspace=? AND name=?',(row['workspace'],'default')).fetchone()['id']
                 db.execute("UPDATE documents SET base_id=? WHERE workspace=? AND base_id=''",(base_id,row['workspace']))
             db.execute('CREATE INDEX IF NOT EXISTS document_base ON documents(workspace,base_id,version)')
+            if db.execute('PRAGMA user_version').fetchone()[0] < 1:
+                # Rebuild affected live indexes once. Runs retain their original evidence.
+                oversized = {row['document_id'] for row in db.execute(
+                    'SELECT DISTINCT document_id FROM chunks WHERE length(content) > ?', (CHUNK_SIZE,))}
+                candidates = db.execute('SELECT * FROM documents WHERE length(content) > ?', (CHUNK_SIZE,))
+                for doc in candidates:
+                    if doc['id'] in oversized or any(
+                        len(p) > CHUNK_SIZE for p in PARAGRAPH_BREAK.split(doc['content'].strip())
+                    ):
+                        self._delete_index_entries(db, doc['id'])
+                        db.execute('DELETE FROM chunks WHERE document_id=?', (doc['id'],))
+                        self._index_chunks(db, doc['id'], doc['workspace'], doc['title'], chunk_document(doc['content']))
+                db.execute('PRAGMA user_version = 1')
 
     def create_base(self, workspace: str, name: str):
         name = name.strip()
@@ -122,32 +161,30 @@ class Store:
         if not version:
             _, version = self.resolve_scope(workspace,base_id,'latest')
         document_id = uuid4().hex
-        paragraphs = re.split(r'\n\s*\n', content.strip())
-        chunks, current = [], ''
-        for paragraph in paragraphs:
-            for start in range(0, len(paragraph), 1600):
-                part = paragraph[start:start + 1600]
-                if current and len(current) + len(part) > 1600:
-                    chunks.append(current)
-                    current = ''
-                current = (current + '\n\n' + part).strip()
-        if current:
-            chunks.append(current)
+        chunks = chunk_document(content)
         with self.db() as db:
             db.execute('INSERT INTO documents (id,workspace,title,content,version,source,created_at,base_id) VALUES (?,?,?,?,?,?,?,?)',
                        (document_id, workspace, title, content, version, source, now(),base_id))
-            for position, text in enumerate(chunks):
-                chunk_id = uuid4().hex
-                db.execute('INSERT INTO chunks VALUES (?,?,?,?,?)', (chunk_id, document_id, workspace, position, text))
-                db.execute('INSERT INTO chunk_search (id,content) VALUES (?,?)', (chunk_id, title + '\n' + text))
+            self._index_chunks(db, document_id, workspace, title, chunks)
         return {'id': document_id, 'chunks': len(chunks), 'title': title, 'base_id':base_id, 'version':version}
+
+    @staticmethod
+    def _index_chunks(db, document_id: str, workspace: str, title: str, chunks: list[str]):
+        for position, text in enumerate(chunks):
+            chunk_id = uuid4().hex
+            db.execute('INSERT INTO chunks VALUES (?,?,?,?,?)', (chunk_id, document_id, workspace, position, text))
+            db.execute('INSERT INTO chunk_search (id,content) VALUES (?,?)', (chunk_id, title + '\n' + text))
+
+    @staticmethod
+    def _delete_index_entries(db, document_id: str):
+        db.execute('DELETE FROM chunk_search WHERE id IN (SELECT id FROM chunks WHERE document_id=?)', (document_id,))
 
     def delete_document(self, workspace: str, document_id: str) -> bool:
         with self.db() as db:
             found = db.execute('SELECT id FROM documents WHERE workspace=? AND id=?', (workspace, document_id)).fetchone()
             if not found:
                 return False
-            db.execute('DELETE FROM chunk_search WHERE id IN (SELECT id FROM chunks WHERE document_id=?)', (document_id,))
+            self._delete_index_entries(db, document_id)
             db.execute('DELETE FROM documents WHERE id=? AND workspace=?', (document_id, workspace))
         return True
 

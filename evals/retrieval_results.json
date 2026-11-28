@@ -1,12 +1,12 @@
 {
-  "timestamp_utc": "2026-11-02T01:11:24.480593+00:00",
+  "timestamp_utc": "2026-11-28T07:17:37.625005+00:00",
   "scope": "Manually authored development set; source retrieval only, no model calls or answer-quality measurement. Not an independent test set or user study.",
   "environment": {
     "python": "3.13.14",
     "os": "Windows-11-10.0.26300-SP0"
   },
   "fixture_sha256": "f83027f1fe420578e5f3999c74f0d1d66474ce2a667de9e73520450b3aae754b",
-  "store_sha256": "2608d9509bea86309ea90c323acc03c544677f3d52b8150a45b7b7f8b8a35ae6",
+  "store_sha256": "b6407fc7650cc64c75997a614a64c3dd095b7c6e059215f3bbd99632af8fef2e",
   "corpus_sha256": "67ca8379f5f6c0df232c880f4eedbaec0b535a3d172d4433bfca95a4224759bd",
   "documents": 10,
   "queries": 30,
@@ -23,7 +23,7 @@
         "jwt"
       ],
       "rank": 1,
-      "retrieval_ms": 9.119
+      "retrieval_ms": 7.735
     },
     {
       "source": "redis-connectivity",
@@ -32,7 +32,7 @@
         "redis-connectivity"
       ],
       "rank": 1,
-      "retrieval_ms": 8.988
+      "retrieval_ms": 6.591
     },
     {
       "source": "redis-connectivity",
@@ -43,7 +43,7 @@
         "jwt"
       ],
       "rank": 1,
-      "retrieval_ms": 8.703
+      "retrieval_ms": 6.51
     },
     {
       "source": "document-lifecycle",
@@ -52,7 +52,7 @@
         "document-lifecycle"
       ],
       "rank": 1,
-      "retrieval_ms": 8.078
+      "retrieval_ms": 5.749
     },
     {
       "source": "document-lifecycle",
@@ -63,7 +63,7 @@
         "fastapi"
       ],
       "rank": 1,
-      "retrieval_ms": 7.589
+      "retrieval_ms": 5.855
     },
     {
       "source": "document-lifecycle",
@@ -74,7 +74,7 @@
         "fastapi"
       ],
       "rank": 1,
-      "retrieval_ms": 8.653
+      "retrieval_ms": 6.327
     },
     {
       "source": "ticket-workflow",
@@ -85,7 +85,7 @@
         "redis-connectivity"
       ],
       "rank": 1,
-      "retrieval_ms": 9.723
+      "retrieval_ms": 6.741
     },
     {
       "source": "ticket-workflow",
@@ -95,7 +95,7 @@
         "mysql"
       ],
       "rank": 1,
-      "retrieval_ms": 11.111
+      "retrieval_ms": 6.472
     },
     {
       "source": "ticket-workflow",
@@ -106,7 +106,7 @@
         "mysql"
       ],
       "rank": 1,
-      "retrieval_ms": 7.284
+      "retrieval_ms": 6.648
     },
     {
       "source": "mysql",
@@ -117,7 +117,7 @@
         "jwt"
       ],
       "rank": 1,
-      "retrieval_ms": 7.058
+      "retrieval_ms": 7.588
     },
     {
       "source": "mysql",
@@ -127,7 +127,7 @@
         "document-lifecycle"
       ],
       "rank": 1,
-      "retrieval_ms": 8.076
+      "retrieval_ms": 6.767
     },
     {
       "source": "mysql",
@@ -138,7 +138,7 @@
         "docker"
       ],
       "rank": 1,
-      "retrieval_ms": 10.304
+      "retrieval_ms": 7.02
     },
     {
       "source": "minio",
@@ -148,7 +148,7 @@
         "fastapi"
       ],
       "rank": 1,
-      "retrieval_ms": 7.964
+      "retrieval_ms": 6.968
     },
     {
       "source": "minio",
@@ -159,7 +159,7 @@
         "mysql"
       ],
       "rank": 1,
-      "retrieval_ms": 8.093
+      "retrieval_ms": 7.383
     },
     {
       "source": "minio",
@@ -170,7 +170,7 @@
         "redis-connectivity"
       ],
       "rank": 1,
-      "retrieval_ms": 6.448
+      "retrieval_ms": 7.468
     },
     {
       "source": "jwt",
@@ -181,7 +181,7 @@
         "vite"
       ],
       "rank": 1,
-      "retrieval_ms": 8.02
+      "retrieval_ms": 7.01
     },
     {
       "source": "jwt",
@@ -192,7 +192,7 @@
         "fastapi"
       ],
       "rank": 2,
-      "retrieval_ms": 7.696
+      "retrieval_ms": 6.036
     },
     {
       "source": "jwt",
@@ -203,7 +203,7 @@
         "fastapi"
       ],
       "rank": 1,
-      "retrieval_ms": 6.676
+      "retrieval_ms": 5.774
     },
     {
       "source": "smtp",
@@ -214,7 +214,7 @@
         "vite"
       ],
       "rank": 1,
-      "retrieval_ms": 7.994
+      "retrieval_ms": 5.927
     },
     {
       "source": "smtp",
@@ -225,7 +225,7 @@
         "mysql"
       ],
       "rank": 1,
-      "retrieval_ms": 6.687
+      "retrieval_ms": 6.439
     },
     {
       "source": "smtp",
@@ -236,7 +236,7 @@
         "redis-connectivity"
       ],
       "rank": 1,
-      "retrieval_ms": 6.483
+      "retrieval_ms": 5.873
     },
     {
       "source": "docker",
@@ -247,7 +247,7 @@
         "mysql"
       ],
       "rank": 1,
-      "retrieval_ms": 6.825
+      "retrieval_ms": 7.85
     },
     {
       "source": "docker",
@@ -258,7 +258,7 @@
         "mysql"
       ],
       "rank": 1,
-      "retrieval_ms": 7.977
+      "retrieval_ms": 5.846
     },
     {
       "source": "docker",
@@ -269,7 +269,7 @@
         "jwt"
       ],
       "rank": 1,
-      "retrieval_ms": 6.523
+      "retrieval_ms": 7.928
     },
     {
       "source": "vite",
@@ -280,7 +280,7 @@
         "mysql"
       ],
       "rank": 1,
-      "retrieval_ms": 7.333
+      "retrieval_ms": 6.101
     },
     {
       "source": "vite",
@@ -291,7 +291,7 @@
         "minio"
       ],
       "rank": 1,
-      "retrieval_ms": 6.662
+      "retrieval_ms": 5.991
     },
     {
       "source": "vite",
@@ -302,7 +302,7 @@
         "docker"
       ],
       "rank": 1,
-      "retrieval_ms": 6.829
+      "retrieval_ms": 6.047
     },
     {
       "source": "fastapi",
@@ -312,7 +312,7 @@
         "minio"
       ],
       "rank": 1,
-      "retrieval_ms": 7.582
+      "retrieval_ms": 5.813
     },
     {
       "source": "fastapi",
@@ -323,7 +323,7 @@
         "minio"
       ],
       "rank": 1,
-      "retrieval_ms": 9.037
+      "retrieval_ms": 6.265
     },
     {
       "source": "fastapi",
@@ -334,7 +334,7 @@
         "redis-connectivity"
       ],
       "rank": 1,
-      "retrieval_ms": 7.925
+      "retrieval_ms": 5.958
     }
   ]
 }

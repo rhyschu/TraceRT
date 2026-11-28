@@ -26,7 +26,7 @@ The launcher starts both services without terminal windows. Logs, the local data
 
 ## Features
 
-- Import Markdown/plain text, split it into passages, and search a persistent SQLite FTS5 index.
+- Import Markdown/plain text and search a persistent SQLite FTS5 index. Short paragraphs can share a passage. Paragraphs that exceed 1,600 characters are split with 160 characters of overlap at each forced cut.
 - Organize documents by knowledge base and numeric version. Each question searches exactly one base, with its newest version selected by default; optionally search All versions within that base.
 - Follow a LangGraph plan/retrieve/respond workflow through live server-sent events.
 - Read rendered Markdown answers with source citations, evidence excerpts and execution history. Raw HTML is disabled.
@@ -75,9 +75,9 @@ Restart after editing:
 .\scripts\dev.ps1 start
 ```
 
-The Windows launcher loads `.env.local` into the backend process. When running Uvicorn directly, export the variables yourself. `/api/health` exposes the selected provider, model and whether configuration is present; it never exposes keys. Answers marked **AI-assisted** use a model response. Timeouts, provider errors or invalid citation IDs fall back to **Source excerpts**.
+The Windows launcher loads `.env.local` into the backend process. When running Uvicorn directly, export the variables yourself. `/api/health` exposes the selected provider, model and whether configuration is present; it never exposes keys. Answers marked **AI-assisted** use a model response. Timeouts, provider errors, or missing or invalid citation IDs fall back to **Source excerpts**.
 
-Requests flow from browser to backend to provider. Only the question and retrieved evidence from the selected base/version are sent to the provider. Citation checks restrict references to supplied evidence; human review remains necessary for factual accuracy.
+Requests flow from browser to backend to provider. The model receives a system prompt and a JSON payload with the current question and retrieved passages from the selected base/version. The prompt requires citations next to claims and steps, treats retrieved text as untrusted, and asks the model to disclose missing or conflicting evidence. The backend checks citation IDs. Verifying that a passage supports a particular claim still requires review.
 
 ## Structure
 
